@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09050f">
+<link rel="icon" href="assets/hype-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/hype-icon.png">
+<title>Hype Gaming Club</title>
+<meta name="description" content="Hype is a gaming club in Ohrid. PC gaming, PlayStation, pool and birthday parties. Call 078 381 802.">
+<meta property="og:title" content="Hype Gaming Club">
+<meta property="og:description" content="PC gaming, PlayStation, pool and birthday parties in Ohrid.">
+<meta property="og:image" content="assets/hype-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+html{background:#09050f}body{margin:0}
+/* Layout: sticky nav, split hero (type left, tall video right), neon marquee, photo tiles, scroll gallery, birthday panel with WhatsApp/Viber buttons, contact. */
+:root{
+  color-scheme: dark;
+  --bg:#09050f;
+  --bg2:#120a1f;
+  --card:#1a1029;
+  --line:#2c1d44;
+  --fg:#f5f1ff;
+  --mute:#b3a6cc;
+  --pink:#ff2e7e;
+  --violet:#8a5cff;
+  --teal:#1de9c0;
+  --wa:#25d366;
+  --viber:#7d6bff;
+  --display:'Bungee','Impact','Arial Black',sans-serif;
+  --body:'Outfit','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  overflow-x:clip;
+}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1;margin:0;text-wrap:balance;letter-spacing:.01em}
+p{margin:0}
+.wrap{max-width:1180px;margin-inline:auto}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));
+  padding-inline:max(16px,env(safe-area-inset-left,0px));background:rgba(9,5,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:24px;line-height:1;color:var(--fg)}
+.logo img{width:46px;height:46px;border-radius:12px;box-shadow:0 0 0 1.5px var(--violet),0 0 16px rgba(255,46,126,.5)}
+.logo span{display:block}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:500;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--mute)}
+.nav ul a:hover{color:var(--fg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--body);transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.call{background:var(--pink);color:#fff;box-shadow:0 0 28px rgba(255,46,126,.45)}
+.btn.call:hover{box-shadow:0 0 40px rgba(255,46,126,.7)}
+.btn.wa{background:transparent;border-color:var(--wa);color:var(--wa)}
+.btn.wa:hover{background:var(--wa);color:#04210f}
+.btn.vb{background:transparent;border-color:var(--viber);color:#b9afff}
+.btn.vb:hover{background:var(--viber);color:#fff}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--fg)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn.small{min-height:42px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{padding-block:48px 72px;position:relative;overflow:hidden;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:60vw;height:60vw;max-width:760px;max-height:760px;background:radial-gradient(circle,rgba(138,92,255,.28),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.kicker i{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+.hero h1{font-size:clamp(88px,17vw,210px);margin-block:18px 14px;background:linear-gradient(100deg,var(--pink) 10%,var(--violet) 55%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(255,46,126,.25))}
+.hero .lead{font-size:clamp(20px,2.2vw,26px);max-width:30ch;color:var(--fg);font-weight:500}
+.hero .lead span{color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.numline{margin-top:20px;color:var(--mute);font-size:16px}
+.numline b{color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.frame{position:relative;justify-self:center;width:100%;max-width:400px;aspect-ratio:9/16;max-height:78vh;border-radius:28px;padding:3px;background:linear-gradient(160deg,var(--pink),var(--violet) 50%,var(--teal));box-shadow:0 0 70px rgba(138,92,255,.35)}
+.frame video,.frame img{width:100%;height:100%;object-fit:cover;border-radius:25px;background:#000}
+.frame .tag{position:absolute;left:18px;bottom:18px;padding:6px 12px;border-radius:999px;background:rgba(9,5,15,.7);backdrop-filter:blur(6px);font-size:13px;font-weight:600;letter-spacing:.06em}
+
+/* marquee */
+.marquee{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-flex;gap:40px;padding-block:16px;animation:slide 32s linear infinite;font-family:var(--display);font-size:22px;color:var(--mute)}
+.marquee em{font-style:normal;color:var(--pink)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding-block:88px 0}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:14px}
+.h2{font-size:clamp(34px,5vw,60px)}
+.sub{color:var(--mute);max-width:52ch;margin-top:16px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.tile{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:var(--card);isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s;z-index:-2}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,5,15,.92) 8%,rgba(9,5,15,0) 60%);z-index:-1}
+.tile:hover img{transform:scale(1.06)}
+.tile div{position:absolute;left:18px;right:18px;bottom:18px}
+.tile h3{font-size:24px;margin-bottom:6px}
+.tile p{font-size:15px;color:#d8cdef}
+
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;margin-top:40px;scrollbar-color:var(--violet) var(--bg2)}
+.gallery img{flex:none;height:min(62vh,520px);width:auto;aspect-ratio:9/16;object-fit:cover;border-radius:20px;scroll-snap-align:start;border:1px solid var(--line)}
+.gallery img.sq{aspect-ratio:auto;object-fit:contain;background:#fff}
+
+/* birthday */
+.bday{margin-top:88px;border-radius:32px;padding:clamp(24px,5vw,64px);background:radial-gradient(120% 140% at 0% 0%,rgba(255,46,126,.30),transparent 55%),radial-gradient(100% 120% at 100% 100%,rgba(138,92,255,.30),transparent 55%),var(--card);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.bday .big{font-family:var(--display);font-size:clamp(30px,4.2vw,50px);margin:0;font-variant-numeric:tabular-nums;color:var(--fg);text-decoration:none;display:inline-block}
+.bday .big:hover{color:var(--pink)}
+.mini{width:84px;height:84px;border-radius:20px;margin-bottom:18px;box-shadow:0 0 0 1.5px var(--violet),0 0 26px rgba(255,46,126,.45)}
+.bookbox{padding:clamp(20px,3vw,32px);border-radius:22px;background:rgba(9,5,15,.55);border:1px solid var(--line);align-self:center}
+.bookbox .big{margin-top:0}
+.bday ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;color:#e6dcfa}
+.bday li{display:flex;gap:12px;align-items:flex-start}
+.bday li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;border-radius:3px;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+form{display:grid;gap:14px;align-content:start}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mute);min-width:0}
+input,textarea{width:100%;font:inherit;font-size:17px;color:var(--fg);background:rgba(9,5,15,.7);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px;min-width:0}
+textarea{resize:vertical;min-height:92px}
+input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(29,233,192,.2)}
+input::placeholder,textarea::placeholder{color:#7d6f99}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.status{padding:16px;border-radius:14px;font-weight:500;display:none}
+.status.show{display:block}
+.status.ok{background:rgba(29,233,192,.12);border:1px solid var(--teal);color:#c9fff3}
+.status.err{background:rgba(255,46,126,.12);border:1px solid var(--pink);color:#ffd0e2}
+.status .actions{margin-top:12px}
+.fine{font-size:13.5px;color:var(--mute)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.signwrap{position:relative;max-width:460px}
+.badge{position:absolute;right:-10px;bottom:-14px;width:96px;height:96px;border-radius:22px;box-shadow:0 0 0 2px var(--violet),0 10px 40px rgba(0,0,0,.6),0 0 30px rgba(255,46,126,.5)}
+.sign{border-radius:24px;overflow:hidden;border:1px solid var(--line);max-width:460px;box-shadow:0 0 60px rgba(255,46,126,.2)}
+.cards{display:grid;gap:14px;margin-top:30px}
+.cardrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.cardrow small{display:block;color:var(--mute);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.cardrow b{font-family:var(--display);font-weight:400;font-size:26px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+
+footer{margin-top:96px;border-top:1px solid var(--line);padding-block:32px 40px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* mobile call bar */
+.dock{display:none}
+
+@media (max-width:960px){
+  .hero .wrap,.bday,.contact{grid-template-columns:1fr}
+  .hero .wrap{gap:40px}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .nav ul{display:none}
+  .frame{max-width:340px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  section{padding-top:64px}
+  .hero{padding-block:32px 56px}
+  .actions .btn{flex:1 1 100%}
+  .row2{grid-template-columns:1fr}
+  .tiles{gap:12px}
+  .tile h3{font-size:19px}
+  .tile p{display:none}
+  .bday{margin-top:64px;gap:32px;border-radius:24px}
+  .dock{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(9,5,15,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .dock .btn{min-height:46px;padding:0 8px;font-size:15px;gap:6px}
+  .dock .btn svg{width:18px;height:18px}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee div{animation:none}
+  .tile img,.btn{transition:none}
+}
+</style>
+
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Hype home"><img src="assets/hype-logo.png" alt="Hype" width="48" height="48"><span>HYPE</span></a>
+    <ul>
+      <li><a href="#inside">Inside</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#birthdays">Birthdays</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn call small" href="tel:+38978381802">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      078 381 802
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="kicker"><i></i> Gaming club · Ohrid</div>
+        <h1>HYPE</h1>
+        <p class="lead">PC. PlayStation. Pool. <span>Pure RGB, your crew, your game.</span></p>
+        <div class="actions">
+          <a class="btn call" href="tel:+38978381802">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+            Call 078 381 802
+          </a>
+          <a class="btn wa" href="https://wa.me/38978381802?text=Hi%20Hype!" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/></svg>
+            WhatsApp
+          </a>
+          <a class="btn vb" href="viber://chat?number=%2B38978381802">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/></svg>
+            Viber
+          </a>
+        </div>
+        <p class="numline">Birthday party? Book on WhatsApp or Viber: <b>078 657 888</b>. <a href="#birthdays" style="color:var(--pink);font-weight:600">Book here</a></p>
+      </div>
+      <div class="frame">
+        <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/poster.jpg" aria-label="Inside Hype gaming club">
+          <source src="assets/hero.mp4" type="video/mp4">
+        </video>
+        <span class="tag">Inside Hype</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div>
+      <span>PC GAMING</span><em>✦</em><span>PLAYSTATION</span><em>✦</em><span>POOL TABLE</span><em>✦</em><span>LOUNGE CORNER</span><em>✦</em><span>BIRTHDAY PARTIES</span><em>✦</em>
+      <span>PC GAMING</span><em>✦</em><span>PLAYSTATION</span><em>✦</em><span>POOL TABLE</span><em>✦</em><span>LOUNGE CORNER</span><em>✦</em><span>BIRTHDAY PARTIES</span><em>✦</em>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="inside">
+      <p class="eyebrow">What's inside</p>
+      <h2 class="h2">Pick your setup.</h2>
+      <p class="sub">RGB keyboards, big screens, controllers ready to go and a pool table when you want to get off the screen. Come solo or bring everyone.</p>
+      <div class="tiles">
+        <article class="tile"><img src="assets/g2.jpg" alt="Gaming PCs with RGB keyboard" loading="lazy"><div><h3>PC gaming</h3><p>Rows of RGB setups with keyboards and screens built for long sessions.</p></div></article>
+        <article class="tile"><img src="assets/g3.jpg" alt="PlayStation controller on a desk" loading="lazy"><div><h3>PlayStation</h3><p>Grab a controller and play on the big screen with friends.</p></div></article>
+        <article class="tile"><img src="assets/g9.jpg" alt="Pool table under red neon light" loading="lazy"><div><h3>Pool</h3><p>A full pool table for a break between rounds.</p></div></article>
+        <article class="tile"><img src="assets/g4.jpg" alt="Lounge corner with graffiti wall" loading="lazy"><div><h3>Lounge corner</h3><p>Sofa seating under neon, surrounded by street art.</p></div></article>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <p class="eyebrow">Gallery</p>
+      <h2 class="h2">See the vibe.</h2>
+      <div class="gallery" tabindex="0" aria-label="Photo gallery, scroll sideways">
+        <img src="assets/g1.jpg" alt="RGB gaming headset" loading="lazy">
+        <img src="assets/g6.jpg" alt="Gaming row lit in pink" loading="lazy">
+        <img src="assets/g5.jpg" alt="Gaming room in teal light" loading="lazy">
+        <img src="assets/g7.jpg" alt="Hype storefront at night" loading="lazy">
+        <img src="assets/g8.jpg" alt="Graffiti wall art inside Hype" loading="lazy">
+      </div>
+    </section>
+
+    <section id="birthdays">
+      <div class="bday" style="margin-top:0">
+        <div>
+          <img class="mini" src="assets/hype-logo.png" alt="" width="84" height="84">
+          <p class="eyebrow">Birthdays at Hype</p>
+          <h2 class="h2">Throw the best birthday in town.</h2>
+          <p class="sub" style="color:#e6dcfa">Games, pool and a neon room for you and your friends. Message us on WhatsApp or Viber with the date and how many people are coming, and we reply to confirm.</p>
+        </div>
+        <div class="bookbox">
+          <p class="eyebrow" style="color:var(--teal)">Book a birthday</p>
+          <p class="big">078 657 888</p>
+          <p class="fine" style="margin-top:6px">Birthday bookings go through WhatsApp and Viber only.</p>
+          <div class="actions" style="margin-top:22px">
+            <a class="btn wa" href="https://wa.me/38978657888?text=Hi%20Hype!%20I%20want%20to%20book%20a%20birthday.%20Date%3A%20%0AGuests%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/></svg> Book on WhatsApp</a>
+            <a class="btn vb" href="viber://chat?number=%2B38978657888"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/></svg> Book on Viber</a>
+          </div>
+          <ul>
+            <li>Tell us the date and number of guests</li>
+            <li>We confirm the details with you</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div class="signwrap"><div class="sign"><img src="assets/logo.jpg" alt="Hype neon sign with a game controller" loading="lazy"></div><img class="badge" src="assets/hype-logo.png" alt="Hype logo" width="96" height="96" loading="lazy"></div>
+        <div>
+          <p class="eyebrow">Find us</p>
+          <h2 class="h2">Come play. Or call first.</h2>
+          <p class="sub">Hype Gaming Club, Ohrid. Call or message and we answer.</p>
+          <div class="cards">
+            <div class="cardrow">
+              <div><small>Call us</small><b>078 381 802</b></div>
+              <div class="chips">
+                <a class="btn call small" href="tel:+38978381802">Call</a>
+                <a class="btn wa small" href="https://wa.me/38978381802?text=Hi%20Hype!" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn vb small" href="viber://chat?number=%2B38978381802">Viber</a>
+              </div>
+            </div>
+            <div class="cardrow">
+              <div><small>Birthday bookings</small><b>078 657 888</b></div>
+              <div class="chips">
+                <a class="btn wa small" href="https://wa.me/38978657888?text=Hi%20Hype!%20I%20want%20to%20book%20a%20birthday." target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+            <div class="cardrow">
+              <div><small>Location</small><b style="font-size:22px">Ohrid, North Macedonia</b></div>
+              <a class="btn ghost small" href="https://www.google.com/maps/search/?api=1&query=Hype+gaming+club+Ohrid" target="_blank" rel="noopener">Open in Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:12px"><img src="assets/hype-logo.png" alt="" width="44" height="44" style="border-radius:10px"><b style="font-family:var(--display);font-weight:400;color:var(--fg)">HYPE</b> · Gaming club, Ohrid</span>
+    <span>Call 078 381 802 · Birthdays 078 657 888</span>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick contact">
+  <a class="btn call" href="tel:+38978381802">Call</a>
+  <a class="btn wa" href="https://wa.me/38978381802?text=Hi%20Hype!" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn vb" href="viber://chat?number=%2B38978381802">Viber</a>
+</nav>
+
+<script>
+(function(){var v=document.getElementById("heroVideo");if(v&&window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();}})();
+</script>
+</body>
+</html>
